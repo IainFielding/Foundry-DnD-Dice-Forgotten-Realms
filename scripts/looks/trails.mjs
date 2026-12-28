@@ -12,6 +12,7 @@
  * - `glow`     how much of its light spills out
  * - `dull`     that slime has no spots of wet shine on it
  * - `also`     something else now and then, with how often
+ * - `off`      that it only leaves one if a player turns it on
  */
 export const TRAILS = {
   icewind: { kind: "powder", colours: ["d8f0fc", "ffffff"], size: 1.35, every: 0.28, life: 6, strong: 0.85, spread: 0.16,
