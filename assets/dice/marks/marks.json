@@ -1,0 +1,285 @@
+{
+ "dice": {
+  "d10": {
+   "cell": 480,
+   "column": 1,
+   "row": 2,
+   "middle": [
+    240,
+    318
+   ],
+   "across": 208,
+   "big": 1.0103
+  },
+  "d100": {
+   "cell": 480,
+   "column": 1,
+   "row": 2,
+   "middle": [
+    240,
+    318
+   ],
+   "across": 208,
+   "big": 1.0
+  },
+  "d12": {
+   "cell": 480,
+   "column": 3,
+   "row": 2,
+   "middle": [
+    239,
+    263
+   ],
+   "across": 291,
+   "big": 1.3541
+  },
+  "d2": {
+   "cell": 768,
+   "column": 1,
+   "row": 0,
+   "middle": [
+    383,
+    383
+   ],
+   "across": 548,
+   "big": 2.1119
+  },
+  "d20": {
+   "cell": 400,
+   "column": 4,
+   "row": 3,
+   "middle": [
+    199,
+    255
+   ],
+   "across": 181,
+   "big": 1.0529
+  },
+  "d6": {
+   "cell": 512,
+   "column": 2,
+   "row": 1,
+   "middle": [
+    255,
+    255
+   ],
+   "across": 353,
+   "big": 1.5741
+  },
+  "d8": {
+   "cell": 480,
+   "column": 3,
+   "row": 1,
+   "middle": [
+    239,
+    306
+   ],
+   "across": 213,
+   "big": 1.1534
+  }
+ },
+ "letters": {
+  "icewind": [
+   18,
+   60,
+   96
+  ],
+  "calimshan": [
+   255,
+   246,
+   220
+  ],
+  "moonshae": [
+   244,
+   255,
+   248
+  ],
+  "spellfire": [
+   255,
+   255,
+   255
+  ],
+  "harpers": [
+   255,
+   255,
+   255
+  ],
+  "zhentarim": [
+   255,
+   228,
+   156
+  ],
+  "dalelands": [
+   255,
+   251,
+   228
+  ],
+  "baldursgate": [
+   255,
+   240,
+   208
+  ],
+  "emeraldenclave": [
+   248,
+   255,
+   232
+  ],
+  "lordsalliance": [
+   255,
+   246,
+   220
+  ],
+  "gauntlet": [
+   255,
+   255,
+   255
+  ],
+  "purpledragon": [
+   255,
+   244,
+   255
+  ],
+  "dragoncult": [
+   255,
+   250,
+   232
+  ],
+  "spellduel": [
+   255,
+   255,
+   255
+  ],
+  "familiars": [
+   255,
+   250,
+   224
+  ],
+  "endlesscity": [
+   36,
+   18,
+   60
+  ],
+  "redwizards": [
+   255,
+   240,
+   208
+  ],
+  "dreadlegion": [
+   228,
+   252,
+   255
+  ],
+  "raisedead": [
+   240,
+   255,
+   224
+  ],
+  "obelisk": [
+   244,
+   232,
+   255
+  ],
+  "farrealm": [
+   255,
+   252,
+   224
+  ],
+  "waveecho": [
+   240,
+   255,
+   255
+  ],
+  "chult": [
+   255,
+   252,
+   224
+  ],
+  "deathcurse": [
+   240,
+   255,
+   244
+  ],
+  "ninegods": [
+   36,
+   28,
+   8
+  ],
+  "acqinc": [
+   255,
+   251,
+   224
+  ],
+  "orrery": [
+   255,
+   246,
+   220
+  ],
+  "darkmagic": [
+   255,
+   255,
+   255
+  ],
+  "yawningportal": [
+   255,
+   242,
+   212
+  ],
+  "vaultofdragons": [
+   40,
+   20,
+   2
+  ],
+  "golorr": [
+   248,
+   255,
+   232
+  ],
+  "auril": [
+   255,
+   255,
+   255
+  ],
+  "chardalyn": [
+   240,
+   236,
+   255
+  ],
+  "ythryn": [
+   255,
+   255,
+   255
+  ],
+  "blackearth": [
+   255,
+   240,
+   212
+  ],
+  "crushingwave": [
+   255,
+   255,
+   255
+  ],
+  "howlinghatred": [
+   16,
+   40,
+   64
+  ],
+  "eternalflame": [
+   255,
+   244,
+   216
+  ],
+  "neverlight": [
+   244,
+   255,
+   250
+  ]
+ },
+ "carved": [
+  "icewind",
+  "endlesscity",
+  "ninegods",
+  "vaultofdragons",
+  "howlinghatred"
+ ]
+}
