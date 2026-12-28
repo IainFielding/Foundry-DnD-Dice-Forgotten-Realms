@@ -4,7 +4,13 @@
 
 Roll with dice from the Forgotten Realms of Dungeons & Dragons in Foundry VTT. There are 39 sets for [Dice So Nice](https://foundryvtt.com/packages/dice-so-nice): one series for each of eleven books, from Phandalin to the Tomb of Annihilation. They all move while they're on the table, 10 glow, and 6 leave a trail as they roll.
 
-[Installing](#installing) · [Choosing your dice](#choosing-your-dice) · [Settings](#settings) · [Coins](#coins) · [Hidden rolls](#hidden-rolls) · [The dice](#the-dice) · [Sogrom's other dice](#sogroms-other-dice)
+> **For personal use only.** You're welcome to install the module and roll its dice in your own games. Please don't copy, reuse, share or republish any of it. Only Foundry Gaming, which makes Foundry VTT, may distribute it. This isn't an open source project, and contributions aren't accepted. See the [LICENSE](LICENSE).
+
+[The dice](#the-dice) · [Installing](#installing) · [Choosing your dice](#choosing-your-dice) · [Settings](#settings) · [Coins](#coins) · [Hidden rolls](#hidden-rolls) · [Sogrom's other dice](#sogroms-other-dice)
+
+## The dice
+
+Every set has a d2, d4, d6, d8, d10, d12, d20, d100, a Fate die (`/roll 1df`) and a coin. These are the d20s, as they look in Foundry. Sets marked 🔆 also glow, and sets marked 🐾 leave a trail.
 
 [Adventures in Faerûn](#adventures-in-faerûn) · [Heroes of Faerûn](#heroes-of-faerûn) · [Arcana Unleashed](#arcana-unleashed) · [Arcana Unleashed: Deadfall](#arcana-unleashed-deadfall) · [Phandelver and Below](#phandelver-and-below) · [Waterdeep: Dragon Heist](#waterdeep-dragon-heist) · [Icewind Dale: Rime of the Frostmaiden](#icewind-dale-rime-of-the-frostmaiden) · [Tomb of Annihilation](#tomb-of-annihilation) · [Princes of the Apocalypse](#princes-of-the-apocalypse) · [Out of the Abyss](#out-of-the-abyss) · [Acquisitions Incorporated](#acquisitions-incorporated)
 
@@ -13,25 +19,25 @@ Roll with dice from the Forgotten Realms of Dungeons & Dragons in Foundry VTT. T
 <table>
   <tr>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/icewind/picture.webp" width="128" alt="Icewind Dale d20"><br>
+      <img src="docs/moving/icewind.webp" width="190" alt="Icewind Dale d20"><br>
       <b>Icewind Dale 🐾</b><br>Snow falling on cracked ice
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/calimshan/picture.webp" width="128" alt="Calimshan d20"><br>
+      <img src="docs/moving/calimshan.webp" width="190" alt="Calimshan d20"><br>
       <b>Calimshan 🐾</b><br>Creeping desert dunes at dusk
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/moonshae/picture.webp" width="128" alt="Moonshae Isles d20"><br>
+      <img src="docs/moving/moonshae.webp" width="190" alt="Moonshae Isles d20"><br>
       <b>Moonshae Isles</b><br>Rows of curling waves
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/dalelands/picture.webp" width="128" alt="The Dalelands d20"><br>
+      <img src="docs/moving/dalelands.webp" width="190" alt="The Dalelands d20"><br>
       <b>The Dalelands</b><br>Patchwork fields, over hill after hill
     </td>
   </tr>
   <tr>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/baldursgate/picture.webp" width="128" alt="Baldur's Gate d20"><br>
+      <img src="docs/moving/baldursgate.webp" width="190" alt="Baldur's Gate d20"><br>
       <b>Baldur's Gate</b><br>The city's lights in the harbour, and ships in the fog
     </td>
   </tr>
@@ -42,37 +48,37 @@ Roll with dice from the Forgotten Realms of Dungeons & Dragons in Foundry VTT. T
 <table>
   <tr>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/spellfire/picture.webp" width="128" alt="Spellfire d20"><br>
+      <img src="docs/moving/spellfire.webp" width="190" alt="Spellfire d20"><br>
       <b>Spellfire 🔆 🐾</b><br>Silver and blue fire
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/harpers/picture.webp" width="128" alt="The Harpers d20"><br>
+      <img src="docs/moving/harpers.webp" width="190" alt="The Harpers d20"><br>
       <b>The Harpers</b><br>Silver harps in moonlight
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/zhentarim/picture.webp" width="128" alt="The Zhentarim d20"><br>
+      <img src="docs/moving/zhentarim.webp" width="190" alt="The Zhentarim d20"><br>
       <b>The Zhentarim</b><br>A black and gold serpent, sliding past
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/emeraldenclave/picture.webp" width="128" alt="The Emerald Enclave d20"><br>
+      <img src="docs/moving/emeraldenclave.webp" width="190" alt="The Emerald Enclave d20"><br>
       <b>The Emerald Enclave 🐾</b><br>Enamel stags, and vines growing over everything
     </td>
   </tr>
   <tr>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/lordsalliance/picture.webp" width="128" alt="The Lords' Alliance d20"><br>
+      <img src="docs/moving/lordsalliance.webp" width="190" alt="The Lords' Alliance d20"><br>
       <b>The Lords' Alliance</b><br>The cities' coats of arms on red cloth
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/gauntlet/picture.webp" width="128" alt="Order of the Gauntlet d20"><br>
+      <img src="docs/moving/gauntlet.webp" width="190" alt="Order of the Gauntlet d20"><br>
       <b>Order of the Gauntlet</b><br>Bright mail all the way round, and a golden gauntlet
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/purpledragon/picture.webp" width="128" alt="Purple Dragon Knights d20"><br>
+      <img src="docs/moving/purpledragon.webp" width="190" alt="Purple Dragon Knights d20"><br>
       <b>Purple Dragon Knights</b><br>An amethyst dragon on a knight's plain steel
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/dragoncult/picture.webp" width="128" alt="Cult of the Dragon d20"><br>
+      <img src="docs/moving/dragoncult.webp" width="190" alt="Cult of the Dragon d20"><br>
       <b>Cult of the Dragon 🔆</b><br>A dead dragon's wing, with fire behind it
     </td>
   </tr>
@@ -83,15 +89,15 @@ Roll with dice from the Forgotten Realms of Dungeons & Dragons in Foundry VTT. T
 <table>
   <tr>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/spellduel/picture.webp" width="128" alt="Spell Duel d20"><br>
+      <img src="docs/moving/spellduel.webp" width="190" alt="Spell Duel d20"><br>
       <b>Spell Duel 🔆</b><br>Two spells meeting head on
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/familiars/picture.webp" width="128" alt="Familiars d20"><br>
+      <img src="docs/moving/familiars.webp" width="190" alt="Familiars d20"><br>
       <b>Familiars 🐾</b><br>Every wizard's best friend, going by
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/endlesscity/picture.webp" width="128" alt="The Endless City d20"><br>
+      <img src="docs/moving/endlesscity.webp" width="190" alt="The Endless City d20"><br>
       <b>The Endless City</b><br>Steps that are also ceilings
     </td>
   </tr>
@@ -102,15 +108,15 @@ Roll with dice from the Forgotten Realms of Dungeons & Dragons in Foundry VTT. T
 <table>
   <tr>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/redwizards/picture.webp" width="128" alt="Red Wizards of Thay d20"><br>
+      <img src="docs/moving/redwizards.webp" width="190" alt="Red Wizards of Thay d20"><br>
       <b>Red Wizards of Thay</b><br>Woven red silk, and marks that light up
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/dreadlegion/picture.webp" width="128" alt="The Dread Legion d20"><br>
+      <img src="docs/moving/dreadlegion.webp" width="190" alt="The Dread Legion d20"><br>
       <b>The Dread Legion 🔆</b><br>Ranks of the dead, waking in turn
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/raisedead/picture.webp" width="128" alt="Raise Dead d20"><br>
+      <img src="docs/moving/raisedead.webp" width="190" alt="Raise Dead d20"><br>
       <b>Raise Dead 🔆 🐾</b><br>Hands clawing up from a grave
     </td>
   </tr>
@@ -121,15 +127,15 @@ Roll with dice from the Forgotten Realms of Dungeons & Dragons in Foundry VTT. T
 <table>
   <tr>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/obelisk/picture.webp" width="128" alt="The Shattered Obelisk d20"><br>
+      <img src="docs/moving/obelisk.webp" width="190" alt="The Shattered Obelisk d20"><br>
       <b>The Shattered Obelisk 🔆</b><br>Netherese glyphs over a violet light
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/farrealm/picture.webp" width="128" alt="The Far Realm d20"><br>
+      <img src="docs/moving/farrealm.webp" width="190" alt="The Far Realm d20"><br>
       <b>The Far Realm</b><br>Shapes and colours that won't stay put
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/waveecho/picture.webp" width="128" alt="Wave Echo Cave d20"><br>
+      <img src="docs/moving/waveecho.webp" width="190" alt="Wave Echo Cave d20"><br>
       <b>Wave Echo Cave</b><br>Rings of light that spread from the number
     </td>
   </tr>
@@ -140,15 +146,15 @@ Roll with dice from the Forgotten Realms of Dungeons & Dragons in Foundry VTT. T
 <table>
   <tr>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/yawningportal/picture.webp" width="128" alt="The Yawning Portal d20"><br>
+      <img src="docs/moving/yawningportal.webp" width="190" alt="The Yawning Portal d20"><br>
       <b>The Yawning Portal</b><br>Looking down the well, by torchlight
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/vaultofdragons/picture.webp" width="128" alt="Vault of Dragons d20"><br>
+      <img src="docs/moving/vaultofdragons.webp" width="190" alt="Vault of Dragons d20"><br>
       <b>Vault of Dragons</b><br>Half a million gold coins
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/golorr/picture.webp" width="128" alt="Stone of Golorr d20"><br>
+      <img src="docs/moving/golorr.webp" width="190" alt="Stone of Golorr d20"><br>
       <b>Stone of Golorr</b><br>Three eyes you can only just see, in green stone
     </td>
   </tr>
@@ -159,15 +165,15 @@ Roll with dice from the Forgotten Realms of Dungeons & Dragons in Foundry VTT. T
 <table>
   <tr>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/auril/picture.webp" width="128" alt="Auril the Frostmaiden d20"><br>
+      <img src="docs/moving/auril.webp" width="190" alt="Auril the Frostmaiden d20"><br>
       <b>Auril the Frostmaiden 🔆</b><br>The aurora that keeps the sun away
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/chardalyn/picture.webp" width="128" alt="Chardalyn d20"><br>
+      <img src="docs/moving/chardalyn.webp" width="190" alt="Chardalyn d20"><br>
       <b>Chardalyn</b><br>Black crystal, with something wrong inside
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/ythryn/picture.webp" width="128" alt="Ythryn d20"><br>
+      <img src="docs/moving/ythryn.webp" width="190" alt="Ythryn d20"><br>
       <b>Ythryn</b><br>A lost city, still lit under the glacier
     </td>
   </tr>
@@ -178,15 +184,15 @@ Roll with dice from the Forgotten Realms of Dungeons & Dragons in Foundry VTT. T
 <table>
   <tr>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/chult/picture.webp" width="128" alt="Jungles of Chult d20"><br>
+      <img src="docs/moving/chult.webp" width="190" alt="Jungles of Chult d20"><br>
       <b>Jungles of Chult</b><br>Something big behind the leaves
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/deathcurse/picture.webp" width="128" alt="The Death Curse d20"><br>
+      <img src="docs/moving/deathcurse.webp" width="190" alt="The Death Curse d20"><br>
       <b>The Death Curse 🔆</b><br>Souls dragged down into the Soulmonger
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/ninegods/picture.webp" width="128" alt="Nine Gods of Omu d20"><br>
+      <img src="docs/moving/ninegods.webp" width="190" alt="Nine Gods of Omu d20"><br>
       <b>Nine Gods of Omu</b><br>Carved blocks that slide, and gold
     </td>
   </tr>
@@ -197,19 +203,19 @@ Roll with dice from the Forgotten Realms of Dungeons & Dragons in Foundry VTT. T
 <table>
   <tr>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/blackearth/picture.webp" width="128" alt="Cult of the Black Earth d20"><br>
+      <img src="docs/moving/blackearth.webp" width="190" alt="Cult of the Black Earth d20"><br>
       <b>Cult of the Black Earth</b><br>Carved slabs, with light in the seams
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/crushingwave/picture.webp" width="128" alt="Cult of the Crushing Wave d20"><br>
+      <img src="docs/moving/crushingwave.webp" width="190" alt="Cult of the Crushing Wave d20"><br>
       <b>Cult of the Crushing Wave</b><br>Row upon row, surging and drawing back
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/howlinghatred/picture.webp" width="128" alt="Cult of the Howling Hatred d20"><br>
+      <img src="docs/moving/howlinghatred.webp" width="190" alt="Cult of the Howling Hatred d20"><br>
       <b>Cult of the Howling Hatred</b><br>A whirlwind in a pale sky
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/eternalflame/picture.webp" width="128" alt="Cult of the Eternal Flame d20"><br>
+      <img src="docs/moving/eternalflame.webp" width="190" alt="Cult of the Eternal Flame d20"><br>
       <b>Cult of the Eternal Flame 🔆</b><br>An iron brazier, always burning
     </td>
   </tr>
@@ -220,7 +226,7 @@ Roll with dice from the Forgotten Realms of Dungeons & Dragons in Foundry VTT. T
 <table>
   <tr>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/neverlight/picture.webp" width="128" alt="Neverlight Grove d20"><br>
+      <img src="docs/moving/neverlight.webp" width="190" alt="Neverlight Grove d20"><br>
       <b>Neverlight Grove 🔆</b><br>Glowing mushrooms, and spores drifting up
     </td>
   </tr>
@@ -231,15 +237,15 @@ Roll with dice from the Forgotten Realms of Dungeons & Dragons in Foundry VTT. T
 <table>
   <tr>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/acqinc/picture.webp" width="128" alt="Acquisitions Incorporated d20"><br>
+      <img src="docs/moving/acqinc.webp" width="190" alt="Acquisitions Incorporated d20"><br>
       <b>Acquisitions Incorporated</b><br>The fine gold engraving of a banknote
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/orrery/picture.webp" width="128" alt="Orrery of the Wanderer d20"><br>
+      <img src="docs/moving/orrery.webp" width="190" alt="Orrery of the Wanderer d20"><br>
       <b>Orrery of the Wanderer</b><br>Gold rings and gears, with jewels for planets
     </td>
     <td align="center" valign="top" width="200">
-      <img src="assets/dice/darkmagic/picture.webp" width="128" alt="Jim Darkmagic d20"><br>
+      <img src="docs/moving/darkmagic.webp" width="190" alt="Jim Darkmagic d20"><br>
       <b>Jim Darkmagic</b><br>Doves and pink lightning, on a magenta cape
     </td>
   </tr>
@@ -284,10 +290,6 @@ Flip a coin with `/roll 1dc`. It's gold in every set, with the set's own emblem 
 ## Hidden rolls
 
 Each set has its own ghost dice, with "?" on every side, so a hidden roll doesn't give its result away. They don't move, glow or leave a trail. Turn on **Show Ghost dice for hidden rolls** in Dice So Nice's settings.
-
-## The dice
-
-Every set has a d2, d4, d6, d8, d10, d12, d20, d100, a Fate die (`/roll 1df`) and a coin. Sets marked 🔆 also glow, and sets marked 🐾 leave a trail.
 
 ## Sogrom's other dice
 
