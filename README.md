@@ -128,7 +128,7 @@ Every set has a d2, d4, d6, d8, d10, d12, d20, d100, a Fate die (`/roll 1df`) an
   <tr>
     <td align="center" valign="top" width="200">
       <img src="docs/moving/obelisk.webp" width="190" alt="The Shattered Obelisk d20"><br>
-      <b>The Shattered Obelisk 🔆</b><br>Netherese glyphs over a violet light
+      <b>The Shattered Obelisk 🔆</b><br>Netherese glyphs, with green light climbing through
     </td>
     <td align="center" valign="top" width="200">
       <img src="docs/moving/farrealm.webp" width="190" alt="The Far Realm d20"><br>
