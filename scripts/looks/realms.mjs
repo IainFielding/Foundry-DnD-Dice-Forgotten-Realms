@@ -416,24 +416,35 @@ export const REALMS = {
 
   /* ---- Phandelver and Below ---- */
   obelisk: /* glsl */`
-    // Netherese glyphs running down the Shattered Obelisk, and the light inside it
-    float core = dndCore(44.0);
+    // The Shattered Obelisk: Netherese glyphs carved in black stone. They stay put, and the light inside climbs through them
+    // It's teal at the top and lime at the foot
+    vec3 magic = mix(#a4e828, #20d8b8, smoothstep(-0.9, 1.2, q.y));
     vec3 stone = dndNoise(dndSpot / 13.0);
-    paint = mix(#06060c, #1c1a30, stone.x) + (#7c28ff * core * 0.35);
-    float column = floor((spot.x + 100.0) / 7.5);
+    paint = mix(#050807, #1c2623, stone.x);
+    float wide = 11.0, column = floor((spot.x / wide) + 0.5), x = spot.x - (column * wide);
     vec3 lane = dndHash(vec3(column, side.xy * 20.0));
-    float fall = (spot.y / 7.5) + (time * mix(0.5, 1.3, lane.x));
-    vec2 at = vec2((fract((spot.x + 100.0) / 7.5) - 0.5) * 7.5, (fract(fall) - 0.5) * 7.5);
-    vec3 own = dndHash(vec3(column, floor(fall), side.z * 20.0));
-    // Each glyph is a few straight strokes
-    float glyph = dndLine(at.x - ((own.x - 0.5) * 3.4), 0.42) * step(abs(at.y), 2.7);
-    glyph = max(glyph, dndLine(at.y - ((own.y - 0.5) * 4.0), 0.42) * step(abs(at.x), 2.2));
-    glyph = max(glyph, dndLine((at.x * (own.z > 0.5 ? 1.0 : -1.0)) - at.y, 0.42) * step(max(abs(at.x), abs(at.y)), 2.2) * step(0.35, own.z));
-    float lit = pow(0.5 + (0.5 * sin((floor(fall) * 0.55) + (lane.y * 40.0) - (time * 0.8))), 3.0);
-    paint = mix(paint, mix(#4c2c80, #e0b0ff, lit), glyph * mix(0.45, 1.0, lit));
-    shine = (#a040ff * glyph * lit * 1.0) + (#6018e0 * core * 0.25);
-    rim = #a050ff;
-    glow = (#a040ff * glyph * lit * 0.8) + (#6018e0 * core * 0.12);`,
+    float row = (spot.y / wide) + (lane.x * 4.0);
+    vec2 at = vec2(x, (fract(row) - 0.5) * wide);
+    vec3 own = dndHash(vec3(column, floor(row), side.z * 20.0));
+    // Each glyph is one of three: a pointed frame, a diamond, or a few straight strokes. Grooves run between the columns
+    float frame = dndLine(abs(at.x) - 3.1, 0.40) * step(abs(at.y + 1.2), 3.0);
+    frame = max(frame, dndLine((abs(at.x) * 0.8) + at.y - 4.2, 0.45) * step(abs(at.x), 3.4));
+    frame = max(frame, dndLine(at.x, 0.40) * step(abs(at.y + 1.6), 1.9));
+    float gem = abs(at.x) + (abs(at.y) * 0.8);
+    float diamond = max(dndLine(gem - 3.6, 0.55), dndLine(gem - 1.3, 0.55));
+    float stroke = dndLine(at.x - ((own.y - 0.5) * 4.0), 0.42) * step(abs(at.y), 4.0);
+    stroke = max(stroke, dndLine(at.y - 2.2, 0.42) * step(abs(at.x), 3.3));
+    stroke = max(stroke, dndLine((at.x * (own.y > 0.5 ? 1.0 : -1.0)) - at.y - 1.0, 0.55) * step(max(abs(at.x), abs(at.y)), 3.4));
+    float glyph = own.x < 0.34 ? frame : own.x < 0.62 ? diamond : stroke;
+    glyph = max(glyph, dndLine(abs(x) - (wide * 0.5), 0.38) * 0.7);
+    // The light goes up in a point, like the obelisk's tip
+    float climb = (spot.y + (abs(spot.x) * 0.55)) / 46.0;
+    float lit = pow(0.5 + (0.5 * sin((climb * 6.28) - (time * 0.9) + (lane.y * 0.8))), 2.5);
+    paint = mix(paint, mix(magic * 0.20, mix(magic, #ffffff, 0.20), lit), glyph * mix(0.75, 1.0, lit));
+    paint += magic * lit * 0.05;
+    shine = magic * glyph * lit * 0.85;
+    rim = #30d090;
+    glow = magic * glyph * lit * 0.75;`,
   farrealm: /* glsl */`
     // The Far Realm, where shapes and colours won't stay put
     vec3 bend = dndCloud(vec3(spot / 32.0, (time * 0.16) + (side.x * 9.0)));
