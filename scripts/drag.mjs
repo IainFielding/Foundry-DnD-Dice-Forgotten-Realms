@@ -14,6 +14,8 @@ const NEAREST = 2.2;            // How close it's dragged
 export const FURTHEST = 6.5;    // From how far. Tendrils have reached all the way by here
 const SPEED = 1.2;              // How far it goes in a second
 const LEANING = 1.15;           // One that's higher than this is on top of another
+// How long tendrils that wait for a click stay out after it, in seconds
+const OUT = 3.5;
 // How long it's held before it's dragged, in seconds, and how often Dice So Nice is told where it is
 const HOLD = 0.8;
 const TELL = 0.1;
@@ -28,6 +30,19 @@ const apart = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
  * @param {(key: string) => string} localize
  */
 export const offerDrag = (factory, localize) => offer(factory, Object.keys(DRAGS), "drag", localize("SOGROM_DND_DICE.Drag.Name"));
+
+/**
+ * Whether a die's tendrils may reach out now. Some sets' only do for a few seconds after a click.
+ * @param {string} set
+ * @param {object} dice
+ * @param {number} now   What the clock says.
+ */
+export function reaches(set, dice, now) {
+  if ( !DRAGS[set]?.clicked ) return true;
+  let at = -Infinity;
+  dice.traverse(o => { at = Math.max(at, o.material?.userData?.uniforms?.dndPokeAt?.value ?? at); });
+  return (now - at) < OUT;
+}
 
 /**
  * Where a die is dragged to next.
@@ -59,12 +74,12 @@ export function useDrag(dice3d) {
   if ( !clock ) return;
   for ( const set of Object.keys(DRAGS) ) dice3d.DiceFactory?.systems?.get(systemId(set))?.on?.(0, ({ dice } = {}) => {
     if ( !dice || hidden(dice) || dice.userData?.persistent || calm() || !leftOn(dice, "drag") || !leftOn(dice, "animate") ) return;
-    pull(dice3d, dice, clock);
+    pull(dice3d, dice, clock, set);
   });
 }
 
 /** Have one die drag whatever's nearest, from now until it's gone. */
-function pull(dice3d, dice, clock) {
+function pull(dice3d, dice, clock, set) {
   const { box } = dice3d, { onBeforeRender } = dice;
   let last = clock.value, prey = null, held = 0, untold = 0;
 
@@ -87,7 +102,7 @@ function pull(dice3d, dice, clock) {
     if ( passed <= 0 ) return;
     last = clock.value;
     const { throwEngine: engine, physicsWorker } = box;
-    if ( !physicsWorker?.exec || !dice.parent || engine?.rolling || box._preparingThrow || box.inputHandler?.mouse?.constraintDown ) return release();
+    if ( !reaches(set, dice, last) || !physicsWorker?.exec || !dice.parent || engine?.rolling || box._preparingThrow || box.inputHandler?.mouse?.constraintDown ) return release();
     const rest = [...new Set([engine?.diceList, engine?.deadDiceList, box.persistentDiceList].flatMap(list => list ?? []))].filter(o => (o !== dice) && o.parent);
     const size = box.dicefactory?.baseScale ?? dice3d.DiceFactory.baseScale, at = dice.parent.position;
     // The one the tendrils have hold of

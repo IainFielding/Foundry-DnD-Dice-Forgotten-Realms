@@ -8,7 +8,8 @@
 
 import { LOOKS, notices } from "./animate.mjs";
 import { calm, leftOn, ownUniforms, systemId } from "./dice.mjs";
-import { FURTHEST } from "./drag.mjs";
+import { FURTHEST, reaches } from "./drag.mjs";
+import { DRAGS } from "./looks/extras.mjs";
 
 // How far apart dice stop noticing each other, against how far each reaches from its middle. At 2 they touch
 const FAR = 9;
@@ -17,6 +18,8 @@ const QUICK = 5;
 // How long it takes to grab one once everything has landed, and to let go, in seconds
 const GRAB = 0.35;
 const LET_GO = 0.2;
+// Or to draw back in, for those that only reach out when they're clicked
+const DRAW_IN = 0.5;
 // How long a die takes to settle once it has stopped, and to be disturbed again, in seconds. It has stopped when it moves or turns less
 // than this in a second, against how far it reaches
 const SETTLE = 1.6;
@@ -100,14 +103,14 @@ export function useNeighbours(dice3d) {
         u.dndLuck.value = luck;
         u.dndStill.value = 0;
       }
-      follow(dice3d, dice, uniforms, clock);
+      follow(dice3d, dice, uniforms, clock, set);
     });
   }
 }
 
 /** Keep one die told, from now until it's gone. */
-function follow(dice3d, dice, uniforms, clock) {
-  const { box } = dice3d, { onBeforeRender } = dice;
+function follow(dice3d, dice, uniforms, clock, set) {
+  const { box } = dice3d, clicked = !!DRAGS[set]?.clicked, { onBeforeRender } = dice;
   const where = o => [...o.matrixWorld.elements].slice(12, 15);
   const now = { way: [0, 0, 0], away: null, close: 0, kin: 0, together: 0, grab: 0, still: 0 };
   let last = clock.value, tail = null, was = null;
@@ -131,9 +134,9 @@ function follow(dice3d, dice, uniforms, clock) {
     now.close = ease(now.close, found.close);
     now.kin = ease(now.kin, found.kin);
     now.together += passed * now.kin;
-    // As with what's dragged, nothing's grabbed until everything has landed
-    const grabs = (found.away > 0) && (found.away <= (FURTHEST * size)) && !box.throwEngine?.rolling && !box._preparingThrow;
-    now.grab = Math.min(1, Math.max(0, now.grab + (grabs ? passed / GRAB : -passed / LET_GO)));
+    // As with what's dragged, nothing's grabbed until everything has landed. One that's clicked reaches out even if nothing's near
+    const grabs = (clicked ? reaches(set, dice, last) : (found.away > 0) && (found.away <= (FURTHEST * size))) && !box.throwEngine?.rolling && !box._preparingThrow;
+    now.grab = Math.min(1, Math.max(0, now.grab + (grabs ? passed / GRAB : -passed / (clicked ? DRAW_IN : LET_GO))));
     const [x, , z] = where(dice);
     tail ??= { from: [x, z], points: TRAILING.map(() => ({ at: [x, z], go: [0, 0] })) };
     const lag = trailed(tail, [x, z], passed, size);

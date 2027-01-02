@@ -36,6 +36,7 @@
  * `lift` raises its tip off the table. `lag` is how far behind they are: `length(lag.zw)` is 0 once they've settled.
  *
  * `DRAGS` is the sets whose tendrils can drag the die they've caught closer: see ../drag.mjs. They only do once a player turns it on.
+ * With `clicked`, they only reach out for a few seconds after someone clicks the die, and `grab` is how far out they are, even with nothing near.
  */
 export const BENDS = {};
 export const ORBITS = {};
