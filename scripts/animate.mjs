@@ -168,7 +168,7 @@ export function addLook(shader, set, { reach, low }, { time, icons, crests }) {
       float time = dndTime;
       ${reacts(set) ? `dndSince = clamp(time - dndMoodAt, -1.0, 9999.0);   // While it rolls that's huge, and exp() of it would draw it black
       dndBest = max(dndMood, 0.0) * smoothstep(0.05, 0.5, dndSince);
-      dndWorst = max(-dndMood, 0.0) * smoothstep(0.3, 1.8, dndSince);` : ""}
+      dndWorst = max(-dndMood, 0.0) * smoothstep(0.15, 1.0, dndSince);` : ""}
       ${flashes(set) ? `dndHit = dndHitHard * exp(-clamp(time - dndHitAt, 0.0, 99.0) * ${HIT_FADE.toFixed(1)});` : ""}
       ${seesPokes(set) ? "dndPoke = clamp(time - dndPokeAt, 0.0, 9999.0);" : ""}
       { ${LOOKS[set]} }${ownWay(set) || !reacts(set) ? "" : glows(set) ? SWELL : GLEAM}

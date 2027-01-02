@@ -94,7 +94,7 @@ const WHERE = (set, tendril) => /* glsl */`
     ${orbitNotices(set) ? NEAR_WORDS : ""}
     ${orbitMinds(set) ? "float hurt = dndHurt;" : ""}
     ${orbitReacts(set) ? `float landed = clamp(time - dndMoodAt, -1.0, 9999.0);
-    float best = max(dndMood, 0.0) * smoothstep(0.05, 0.5, landed), worst = max(-dndMood, 0.0) * smoothstep(0.3, 1.8, landed);` : ""}
+    float best = max(dndMood, 0.0) * smoothstep(0.05, 0.5, landed), worst = max(-dndMood, 0.0) * smoothstep(0.15, 1.0, landed);` : ""}
     float turn = (part * 6.28318) + (time * 0.6), far = 1.3, high = 0.0, spin = 0.0, grow = 1.0, level = 1.0, stretch = 0.0, sway = 0.15;
     float slack = 0.0, curl = 0.0, lift = 0.0, rough = 0.4, metal = 0.0;
     vec3 paint = vec3(0.5), shine = vec3(0.0), glow = vec3(0.0);

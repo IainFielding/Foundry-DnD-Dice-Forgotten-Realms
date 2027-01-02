@@ -11,6 +11,8 @@ import { calm, leftOn, offer, ownUniforms, systemId } from "./dice.mjs";
 // When a die landed, for one that never has, and for one that's still rolling
 const NEVER = -1e6;
 const ROLLING = 1e6;
+// How long dice that react stay on the table, in milliseconds. Dice So Nice fades dice out after two seconds, unless a player changes it
+const HOLD = 3000;
 
 /** The sets that react. */
 const REACTING = Object.keys(LOOKS).filter(reacts);
@@ -55,6 +57,16 @@ export function moodOf({ dice, type = "", result } = {}, thrown = []) {
 }
 
 /**
+ * Keep the dice on the table a little longer, so there's time to see one react. It's the whole throw, as Dice So
+ * Nice fades all its dice at once. A player's own longer time wins. If Dice So Nice no longer keeps this, they fade as usual.
+ * @param {object} dice3d   Dice So Nice's API.
+ * @param {number} [now]
+ */
+export function hold(dice3d, now = Date.now()) {
+  if ( typeof dice3d._keepDiceUntil === "number" ) dice3d._keepDiceUntil = Math.max(dice3d._keepDiceUntil, now + HOLD);
+}
+
+/**
  * Tell those sets' dice how they did, as they land. If Dice So Nice has changed too much for that, they just don't react.
  * @param {object} dice3d   Dice So Nice's API.
  */
@@ -75,6 +87,7 @@ export function useMoods(dice3d) {
         uniforms.dndMoodAt.value = at;
         if ( at === ROLLING ) uniforms.dndSeed.value = Math.random();
       }
+      if ( mood ) hold(dice3d);
     };
     system.on(0, ({ dice } = {}) => tell(dice, 0, ROLLING));
     system.on(2, event => tell(event?.dice, moodOf(event, dice3d.box?.throwEngine?.diceList), clock.value));

@@ -706,28 +706,122 @@ export const REALMS = {
   /* ---- Icewind Dale: Rime of the Frostmaiden ---- */
   auril: /* glsl */`
     // Auril's spell: the aurora she weaves each night on her white roc's back, to keep the sun away
-    paint = mix(#0c3050, #040c24, smoothstep(-1.4, 1.4, q.y));
+    vec2 at = q - vec2(0.0, dndLow);      // From the middle of the side
+    bool square = abs(dndReach - 52.0) < 1.0, five = abs(dndReach - 44.2) < 1.0, coin = dndReach > 80.0, kite = dndLow > 0.5;
+    float fine = max(dndPixel / dndReach, 0.010), quiet = smoothstep(0.30, 0.95, length(q * vec2(0.9, 1.0)));
+    float since = max(dndSince, 0.0), blaze = dndBest * smoothstep(0.1, 1.0, since), dawn = dndWorst;
+    // Clicked, a wave of light runs along the curtains from left to right, and swirls the snow
+    float poke = min(dndPoke, 9.0), wind = smoothstep(0.0, 0.5, poke) * smoothstep(4.0, 2.4, poke);
+    float wave = exp(-pow((q.x - (poke * 1.7) + 2.3) / 0.42, 2.0)) + (0.55 * exp(-pow((q.x - (poke * 1.7) + 4.0) / 0.34, 2.0)));
+    wave *= smoothstep(4.2, 3.2, poke);
+    // A clear, black night, with stars
+    paint = mix(#0a2c50, #030818, smoothstep(-1.5, 1.2, q.y));
     vec3 own;
-    float star = smoothstep(0.10, 0.02, dndSpeck(dndDeep(14.0) / 7.0, own)) * (0.5 + (0.5 * sin((time * 1.4) + (own.x * 40.0))));
-    paint = mix(paint, #e0f4ff, star * 0.8);
+    float star = smoothstep(0.09, 0.02, dndSpeck(dndDeep(14.0) / 6.0, own)) * step(0.35, own.z) * (0.55 + (0.45 * sin((time * 1.2) + (own.x * 40.0))));
+    paint = mix(paint, #e8f6ff, star * (1.0 - dawn));
+    // Three curtains, the far one highest. Each has a bright lower edge, and rises from it in fine rays
     vec3 light = vec3(0.0);
     for ( int i = 0; i < 3; i++ ) {
-      float n = float(i), x = spot.x + (side.x * 90.0) + (n * 37.0);
-      float sway = (dndNoise(vec3(x / 25.0, (time * 0.16) + (n * 5.0), side.y * 9.0)).x - 0.5) * 34.0;
-      float up = spot.y - sway + 22.0 - (n * 17.0);
-      // Rays that run up from its lower edge, and shift along it
-      float rays = 0.45 + (0.75 * dndNoise(vec3((x + (sway * 0.9)) / 2.7, time * 0.5, n + 9.0)).x);
-      float veil = smoothstep(-1.5, 1.5, up) * exp(-max(up, 0.0) / (17.0 * rays)) * (0.65 + (0.35 * sin((x / 19.0) + (time * 0.5) + (n * 2.0))));
-      vec3 tone = mix(#38f0a0, mix(#28b8e8, #9848f0, n / 2.0), clamp(up / 24.0, 0.0, 1.0));
-      light += tone * veil * mix(1.0, 0.65, n / 2.0);
+      float n = float(i), x = q.x + (side.x * 60.0) + (n * 23.0);
+      vec3 sway = dndNoise(vec3(x * 0.85, (time * 0.07) + (n * 5.0), side.y * 50.0)), fold = dndNoise(vec3((x * 2.6) + (sway.y * 2.0), (time * 0.12) + n, side.z * 50.0));
+      float foot = 0.72 - (n * 0.80) + ((sway.x - 0.5) * 1.25) + ((fold.x - 0.5) * 0.42) + (wave * 0.30), up = q.y - foot;
+      float along = (x * 10.0) + (sway.y * 9.0) + (fold.y * 5.0);
+      float ray = mix(dndNoise(vec3(along, time * 0.28, n + 9.0)).x, dndNoise(vec3(along * 2.9, time * 0.40, n + 19.0)).y, 0.42);
+      ray = smoothstep(0.18, 0.82, ray);
+      float tall = mix(0.24, 0.92, ray) * (1.0 + (0.60 * blaze) + (0.9 * wave)), rise = max(up, 0.0);
+      // Where a curtain folds back on itself, we look through more of it
+      float thick = 0.42 + (1.15 * smoothstep(0.35, 0.80, fold.z)) + (1.5 * wave);
+      float veil = smoothstep(-0.075 - fine, 0.045, up) * exp(-rise / tall) * mix(0.30, 1.15, ray);
+      float hem = smoothstep(-0.060 - fine, 0.020, up) * exp(-rise * 9.0);
+      vec3 tone = mix(#18f088, #20a8f8, smoothstep(0.10, 0.55, rise));
+      tone = mix(tone, #8a30f8, smoothstep(0.40, 1.05, rise + (0.35 * (sway.z - 0.5))));
+      vec3 part = (tone * veil * 1.15) + (#90ffc8 * hem * 0.55 * mix(0.5, 1.2, ray));
+      part += #e84cc0 * exp(-pow((up + 0.03) / 0.075, 2.0)) * 0.17 * mix(0.2, 1.2, ray) * smoothstep(0.30, 0.65, sway.y);
+      light += part * thick * (0.72 + (0.14 * n));
     }
-    paint += light * 0.85;
-    vec3 which;
-    vec2 at = dndPlace(spot + (side.yz * 90.0) + vec2(sin(time * 0.5) * 4.0, time * 3.0), 15.0, which);
-    float flake = dndIcon(@snowflake-2, dndTurn(at, time * 0.4) * 1.5) * step(0.66, which.z);
-    paint = mix(paint, #f0fcff, flake * 0.85);
-    shine = light * 0.30;
-    glow = light * 0.30;`,
+    light *= (1.0 + (1.0 * blaze)) * (1.0 - dawn) * mix(0.72, 1.0, quiet);
+    light += mix(#10c888, #3070f0, smoothstep(-0.6, 1.2, q.y)) * 0.34 * blaze * smoothstep(-1.5, 0.7, q.y);
+    light /= 1.0 + (0.22 * max(light.r, max(light.g, light.b)));
+    paint += light;
+    // On her lowest the spell breaks, and the sun comes up at last
+    float rising = smoothstep(0.1, 1.0, dawn), ground = coin ? -0.95 : (kite ? -1.28 : -1.0);
+    vec2 sun = vec2(0.0, ground - 0.55 + (0.50 * rising));
+    if ( dawn > 0.0 ) {
+      float far = length(q - sun), high = q.y - ground;
+      vec3 morning = mix(#f08838, #c05878, smoothstep(0.0, 0.75, high));
+      morning = mix(morning, #3c6098, smoothstep(0.45, 1.5, high));
+      float cloud = dndCloud(vec3((q.x * 1.1) + (time * 0.03), q.y * 5.0, side.x * 40.0)).x;
+      morning = mix(morning, morning * #ffd0b8 * 1.35, smoothstep(0.50, 0.72, cloud) * 0.6);
+      float beam = dndNoise(vec3(atan(q.x - sun.x, q.y - sun.y) * 5.0, time * 0.15, 4.0)).x;
+      morning += #ffb850 * exp(-far * 1.9) * mix(0.5, 1.3, beam) * rising;
+      morning *= mix(vec3(0.46, 0.50, 0.80), vec3(1.0), quiet);
+      morning = mix(morning, #fff0b0, smoothstep(0.34 + fine, 0.34 - fine, far) * rising);
+      paint = mix(paint, morning, dawn);
+    }
+    // On her highest, her snowflake grows behind the number, in blue ice
+    if ( blaze > 0.0 ) {
+      float grown = 1.02 * smoothstep(0.05, 0.95, since), ice = 0.0, lit = 0.0, line = 0.0;
+      for ( int i = 0; i < 2; i++ ) {
+        float turn = (atan(q.x, q.y) / 1.0471976) + (float(i) * 0.5), arm = (fract(turn + 0.5) - 0.5) * 1.0471976, r = length(q);
+        vec2 p = r * vec2(sin(arm), cos(arm));
+        float reach = grown * (i == 0 ? 1.0 : 0.74), width = 0.0, x = abs(p.x);
+        // A long blade with a spearhead, and two pairs of barbs that sweep outwards
+        width = max(0.065 * step(p.y, reach * 0.84), min((reach - p.y) * 0.42, max(p.y - (reach * 0.74), 0.0) * 1.6));
+        float blade = smoothstep(fine, -fine, x - width) * step(p.y, reach);
+        for ( int j = 0; j < 2; j++ ) {
+          float root = reach * (0.40 + (0.21 * float(j))), long_ = reach * (0.30 - (0.05 * float(j)));
+          float out_ = (x * 0.80) + ((p.y - root) * 0.60), off = (x * 0.60) - ((p.y - root) * 0.80);
+          blade = max(blade, smoothstep(fine, -fine, abs(off) - (0.058 * (1.0 - (out_ / max(long_, 0.01))))) * step(0.0, out_) * step(out_, long_));
+        }
+        // Each half of an arm catches the light differently, and its ridge is bright
+        float facet = (p.x > 0.0 ? 0.35 : 0.95) + (0.25 * sin((floor(turn + 0.5) * 2.1) + (time * 0.9)));
+        lit = mix(lit, facet * (i == 0 ? 1.0 : 0.7), blade * (i == 0 ? 1.0 : 1.0 - ice));
+        line = max(line, blade * smoothstep(0.018, 0.004, x));
+        ice = max(ice, blade);
+      }
+      vec3 steel = mix(#3a68a8, #d8f4ff, clamp(lit, 0.0, 1.0)) + (#a0ffe0 * 0.25 * light.g);
+      paint *= 1.0 - (0.35 * blaze * smoothstep(1.15, 0.3, length(q)));
+      paint = mix(paint, mix(steel, #f4feff, line * 0.7), ice * 0.92 * dndBest);
+      shine += steel * ice * 0.10 * dndBest;
+    }
+    // Snow: small soft flakes far off, and a few fine crystals close by
+    vec2 blown = vec2((sin((time * 0.5) + (spot.y * 0.05)) * 3.0), time * 2.6);
+    for ( int i = 0; i < 2; i++ ) {
+      float gust = i == 0 ? 1.0 : wind;      // The wave brings its own, which blows across
+      if ( gust <= 0.0 ) continue;
+      vec3 which, tiny;
+      vec2 drift = spot + (side.yz * 90.0) + blown + (float(i) * vec2((-poke * 26.0) + 40.0, 9.0 * sin((poke * 2.2) + (spot.x * 0.07))));
+      vec2 place = dndPlace(drift, i == 0 ? 17.0 : 12.0, which);
+      float scale = mix(1.5, 3.2, which.x);
+      dndUnit /= scale;
+      float flake = dndIcon(@snowflake-2, dndTurn(place * scale, (time * (which.y - 0.5)) + (which.x * 6.0))) * step(i == 0 ? 0.74 : 0.64, which.z);
+      vec2 dot_ = dndPlace((drift * 1.0) + vec2(time * 0.8, time * -1.0), 7.0, tiny);
+      float soft = smoothstep(0.34, 0.05, length(dot_)) * step(0.80, tiny.z) * 0.55;
+      paint = mix(paint, mix(#f0fcff, #ffe8d0, dawn), max(flake * 0.92, soft) * gust * mix(1.0, 0.45, dawn));
+    }
+    // Fine needles of frost grow in from the edges, and melt at dawn
+    float deep = coin ? 1.0 - length(at) : 9.0, run = atan(at.x, at.y) * 1.0, count = coin ? 0.0 : (five ? 5.0 : (square || kite ? 4.0 : 3.0));
+    for ( float i = 0.0; i < count; i++ ) {
+      float turn = ((i + 0.5) * 6.2832 / count) + (square ? 0.7854 : 0.0), reach = 1.0;
+      vec2 out_ = vec2(sin(turn), cos(turn));
+      if ( kite ) { bool upper = i < 0.5 || i > 2.5; out_ = (upper ? vec2(0.8990, 0.4381) : vec2(0.4363, -0.8998)) * vec2(i < 1.5 ? 1.0 : -1.0, 1.0); reach = upper ? 1.0 : 2.075; }
+      float away = reach - dot(at, out_);
+      if ( away < deep ) { deep = away; run = dot(at, vec2(out_.y, -out_.x)) + (i * 5.3); }
+    }
+    float frost = 0.0, patch_ = dndNoise(vec3(run * 1.7, side.x * 30.0, 2.0)).x;
+    for ( float i = 0.0; i < 3.0; i++ ) {
+      float many = 7.0 * (1.0 + (i * 1.1)), lean = (mod(i, 2.0) * 1.4) - 0.7, place = (run + (deep * lean)) * many, one = floor(place);
+      vec3 own_ = dndHash(vec3(one, i, side.y * 40.0));
+      float long_ = (0.06 + (0.20 * own_.x * patch_)) * (1.0 - (0.18 * i)) * (1.0 - dawn) * (1.0 + (0.35 * blaze)), x = abs(place - one - 0.5) / many;
+      float needle = smoothstep(fine, -fine, x - (0.016 * (1.0 - (deep / max(long_, 0.001))))) * step(deep, long_);
+      // Short barbs along it, as on a feather
+      float barb = smoothstep(fine * 1.4, 0.0, abs(fract((deep * 26.0) - (x * 30.0)) - 0.5) / 26.0) * step(x, 0.045 * (1.0 - (deep / max(long_, 0.001)))) * step(deep, long_);
+      frost = max(frost, max(needle, barb * 0.7));
+    }
+    frost = max(frost, 0.55 * smoothstep(0.055, 0.0, deep) * (1.0 - dawn));
+    paint = mix(paint, mix(#a8e0f0, #f4ffff, smoothstep(0.15, 0.0, deep)), frost * 0.72);
+    shine += (light * 0.22) + (#ffb050 * 0.14 * dawn * exp(-length(q - sun) * 1.5));
+    glow = (light * 0.34) + (#ff9838 * 0.20 * dawn * exp(-length(q - sun) * 1.2));`,
   chardalyn: /* glsl */`
     // Chardalyn: black crystal that takes any magic you give it, and Xardorok gave it the wrong kind
     vec2 p = dndTurn(spot + (side.xy * 90.0), 0.55 + (side.z * 0.4));

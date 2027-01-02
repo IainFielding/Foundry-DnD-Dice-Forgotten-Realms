@@ -277,7 +277,7 @@ These are in Dice So Nice's settings: choose the cog beside your dice pack. Each
 - **Animated dice:** turn it off to have a set's dice stay still.
 - **The highest side:** to have the D&D dragon ampersand in place of the highest number, such as the 20 on a d20, use **Highest side**. The d4 and the coin stay as they are. It's only in D&D worlds, as the ampersand comes from the D&D system.
 - **Trails:** sets marked 🐾 can leave a trail as they roll, such as Icewind Dale's snow. It starts turned off. To turn it on for a set, use **Trail on the table**.
-- **Reacting to the roll:** every set can react when a die rolls its highest number, or its lowest. Sets marked 🔆 shine brighter, or dim. On the others a bright gleam crosses the die, or its colour drains away. It starts turned off. To turn it on for a set, use **React to the highest and lowest numbers**. Coins, d2s, d4s and hidden rolls never react, and nor do any dice while **Animated dice** is off.
+- **Reacting to the roll:** every set can react when a die rolls its highest number, or its lowest. Sets marked 🔆 shine brighter, or dim. On the others a bright gleam crosses the die, or its colour drains away. It starts turned off. To turn it on for a set, use **React to the highest and lowest numbers**. Coins, d2s, d4s and hidden rolls never react, and nor do any dice while **Animated dice** is off. When one reacts, the dice stay on the table for three seconds, not two, so you can see it.
 - **Seeing them for longer:** Dice So Nice clears dice away two seconds after they land. To give them longer, raise **Millisecs Before Hiding** or turn off **Automatically Hide** in its settings.
 - **Seeing the glow:** turn on **Realistic lighting** and **Glowing lights** in Dice So Nice's settings.
 
